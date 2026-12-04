@@ -1,0 +1,54 @@
+{
+  "name": "vibe-qa",
+  "version": "0.1.0",
+  "description": "One-command E2E + visual regression QA for vibe-coded web apps. Crawls, clicks, catches console/network errors and layout breaks, and writes agent-ready reports.",
+  "type": "module",
+  "bin": {
+    "vibe-qa": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "test": "npm run build:test && node --test .test-dist/test/*.test.js",
+    "test:unit": "npm run build:test && node --test .test-dist/test/unit-*.test.js",
+    "clean": "node -e \"for (const d of ['dist','.test-dist']) require('node:fs').rmSync(d,{recursive:true,force:true})\"",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "qa",
+    "e2e",
+    "visual-regression",
+    "playwright",
+    "mcp",
+    "ai-agents",
+    "vibe-coding"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cheapbutsimilar/vibe-qa.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.63.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "~5.9.0"
+  }
+}

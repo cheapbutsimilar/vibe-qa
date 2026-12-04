@@ -1,0 +1,12 @@
+export { runQa, BrowserUnavailableError, type RunResult } from './runner.js';
+export { resolveConfig, parseViewports, DEFAULTS, DEFAULT_VIEWPORTS, type QaInput } from './config.js';
+export { buildReport, renderMarkdown } from './report.js';
+export { buildFindings, buildChecklist, findingId } from './findings.js';
+export { classifyElement, findDestructiveWord, type ElementDescriptor, type RiskDecision } from './risk.js';
+export { evaluateLayout, hasHorizontalOverflow, elementsOutsideViewport, type LayoutSnapshot, type LayoutIssue } from './layout.js';
+export { normalizeUrl, classifyHref, isRiskyPath, pageSlug } from './url.js';
+export { diffImages, type DiffResult, type DiffRegion } from './visual.js';
+export { decodePng, encodePng, type RgbaImage } from './png.js';
+export { findLatestRun, readLatestReport } from './store.js';
+export { startMcpServer, TOOLS as MCP_TOOLS } from './mcp.js';
+export * from './types.js';
